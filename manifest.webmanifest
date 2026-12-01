@@ -1,0 +1,9 @@
+{
+  "name": "Ninjas Ibéricos — Leonardo Dantés",
+  "short_name": "Ninjas Ibéricos",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#02040d",
+  "theme_color": "#02040d"
+}
