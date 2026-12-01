@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05050a">
-<title>Ninjas Ibéricos V26 — Leonardo Dantés</title>
+<title>Ninjas Ibéricos V27 — Leonardo Dantés</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#050505;color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:hidden}
@@ -67,7 +67,7 @@ html,body,#rankNotice,#status13,#initialsEntry input,.arcade13,#retry13{font-fam
 #touch .cluster{min-width:0;gap:6px}#touch .btn{flex:0 1 70px;min-width:38px} @media(max-width:600px){#touch{grid-template-columns: 2fr 1fr;gap:5px}#touch .cluster{gap:4px}#touch .btn{width:auto;min-width:36px;font-size:23px}}
 #skipBonus{position:absolute;right:4%;bottom:4%;z-index:102;background:#000;border:2px solid #ffe33f;padding:10px 12px;min-height:44px;cursor:pointer;touch-action:manipulation}#skipBonus img{display:block;width:clamp(110px,16vw,175px);height:auto;image-rendering:pixelated}
 
-/* V26 responsive arcade: desktop keyboard; touch devices use two thumb clusters. */
+/* V27 responsive arcade: desktop keyboard; touch devices use two thumb clusters. */
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
 body{height:100dvh;min-height:0;-webkit-tap-highlight-color:transparent}
 #designCredit{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#ffe33f;font-size:clamp(10px,2.4vmin,18px);line-height:1.35;padding:3px 8px;pointer-events:none;text-shadow:2px 2px #000;z-index:2}
@@ -100,9 +100,84 @@ body:not(.cinematic) #screenWrap{border-radius:0}
  #touch .cluster{width:calc(var(--side) - 6px);pointer-events:auto}
  #touch .btn{height:clamp(48px,15dvh,68px);font-size:clamp(22px,6dvh,30px)}
 }
+
+/* V27: size to the live visual viewport, not to the physical screen. */
+html.mobile27{--view-w:100vw;--view-h:100vh;--view-x:0px;--view-y:0px;
+ --sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
+ --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+ --safe-w:calc(var(--view-w) - var(--sl) - var(--sr));
+ --safe-h:calc(var(--view-h) - var(--st) - var(--sb));
+ -webkit-text-size-adjust:100%;text-size-adjust:100%;}
+html.mobile27,html.mobile27 body{overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+html.mobile27 input{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;font-size:29px;}
+html.mobile27 #presentation,html.mobile27 body #wrap{position:fixed;inset:auto;left:var(--view-x);top:var(--view-y);width:var(--view-w);height:var(--view-h);max-width:none;max-height:none;min-height:0;padding:var(--st) var(--sr) var(--sb) var(--sl);box-sizing:border-box;overflow:hidden;background:#000;}
+html.mobile27 body #wrap{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;}
+html.mobile27 body #cabinet{flex:0 0 auto;min-width:0;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#000;}
+html.mobile27 #screenWrap{border-radius:0;aspect-ratio:16/9;width:100%;height:auto;}
+html.mobile27 #movie13,html.mobile27 #end13{left:calc((var(--view-w) + var(--sl) - var(--sr))/2);top:calc((var(--view-h) + var(--st) - var(--sb))/2);width:min(var(--safe-w),calc(var(--safe-h)*16/9));height:auto;max-width:none;}
+html.mobile27 #skipIntro,html.mobile27 #skipBonus{right:calc(var(--sr) + 8px);bottom:calc(var(--sb) + 8px);padding:6px 10px;min-height:44px;}
+html.mobile27 #front{padding:0;min-height:0;}
+html.mobile27 #cover13{max-height:calc(100% - 32px);max-width:100%;}
+html.mobile27 #designCredit{bottom:4px;font-size:clamp(10px,2.7vmin,16px);}
+html.mobile27 #status13{left:calc(var(--sl) + 4px);bottom:calc(var(--sb) + 3px);font-size:11px;}
+html.mobile27 #arcade16{inset:var(--st) var(--sr) var(--sb) var(--sl);padding:4px;gap:4px;overflow:hidden;}
+html.mobile27 #rankBoard{width:min(calc(var(--safe-w) - 8px),calc(max(32px,var(--safe-h) - 76px)*16/9));height:auto;max-height:none;flex-shrink:1;min-height:0;}
+html.mobile27 #rankNotice{font-size:11px;min-height:0;}
+html.mobile27 #rankNotice:empty{display:none;}
+html.mobile27 #initialsEntry{gap:6px;}
+html.mobile27 #rankPlay,html.mobile27 #saveRank{padding:5px 12px;min-height:44px;}
+html.mobile27 #rankPlay img,html.mobile27 #saveRank img{height:20px;}
+html.mobile27 #touch[style*="grid"]{display:flex!important;touch-action:none;user-select:none;}
+html.mobile27 #touch .cluster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-width:0;}
+html.mobile27 #touch .btn{width:100%;min-width:0;height:var(--btn);min-height:44px;font:normal 24px system-ui,sans-serif;border:2px solid #737373;border-radius:10px;margin:0;padding:0;flex:none;touch-action:none;}
+html.mobile27 #touch .btn.gold{border-color:#e4c54b;}
+html.mobile27 #touch .btn.red{border-color:#bd5348;}
+html.mobile27 #duck,html.mobile27 #jump{grid-column:1 / 3;grid-row:1;justify-self:center;width:var(--btn)!important;}
+html.mobile27 #left,html.mobile27 #shoot{grid-column:1;grid-row:2;}
+html.mobile27 #right,html.mobile27 #sword{grid-column:2;grid-row:2;}
+html.mobile27.land27 body:not(.cinematic) #wrap{--btn:clamp(44px,calc((var(--safe-w) - var(--safe-h)*16/9 - 24px)/4),64px);--side:calc(var(--btn)*2 + 8px);}
+html.mobile27.land27 body:not(.cinematic) #cabinet{width:min(calc(var(--safe-w) - 2*var(--side) - 8px),calc(var(--safe-h)*16/9));max-height:var(--safe-h);}
+html.mobile27.land27 body:not(.cinematic) #touch[style*="grid"]{position:absolute;inset:var(--st) var(--sr) var(--sb) var(--sl);width:auto;margin:0;padding:0 2px;justify-content:space-between;align-items:center;pointer-events:none;}
+html.mobile27.land27 #touch .cluster{width:calc(var(--side) - 4px);pointer-events:auto;}
+html.mobile27.land27 #rotateHint{display:none;}
+html.mobile27:not(.land27) body:not(.cinematic) #wrap{--btn:clamp(48px,calc(var(--safe-w)*.16),68px);gap:10px;}
+html.mobile27:not(.land27) body:not(.cinematic) #cabinet{width:min(var(--safe-w),calc(max(60px,var(--safe-h) - 2*var(--btn) - 42px)*16/9));}
+html.mobile27:not(.land27) body:not(.cinematic) #touch[style*="grid"]{position:static;width:100%;padding:0 8px;justify-content:space-between;align-items:center;margin:0;gap:4px;}
+html.mobile27:not(.land27) #touch .cluster{width:calc(var(--btn)*2 + 4px);}
+html.mobile27:not(.land27) body:not(.cinematic) #rotateHint{display:block;color:#b9b9b9;font-size:11px;text-align:center;padding:0 6px;}
+html.mobile27 body.cinematic #cabinet{width:min(var(--safe-w),calc(var(--safe-h)*16/9));}
+html.mobile27 body.cinematic #touch,html.mobile27 body.cinematic #rotateHint{display:none!important;}
+/* Compact portrait landscape/keyboard viewport: never obscure initials controls. */
+html.mobile27.short27 #arcade16{gap:2px;}
+html.mobile27.short27 #rankBoard{width:min(calc(var(--safe-w) - 8px),calc(max(28px,var(--safe-h) - 64px)*16/9));}
+html.mobile27.short27 #rankNotice{font-size:10px;}
+html.mobile27.tiny27 #rankBoard{display:none;}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#02040d"><link rel="manifest" href="manifest.webmanifest"></head>
 <body class="cinematic">
+<script>
+(()=>{
+ const root=document.documentElement;
+ const mq=matchMedia('(any-pointer:coarse)');
+ const touchDevice=()=>mq.matches||((navigator.maxTouchPoints||0)>0&&/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent));
+ let queued=false;
+ function resize(){queued=false;const mobile=touchDevice(),v=window.visualViewport;
+  const w=Math.max(1,v?v.width:innerWidth),h=Math.max(1,v?v.height:innerHeight);
+  root.classList.toggle('mobile27',mobile);root.classList.toggle('land27',w>h);
+  root.classList.toggle('short27',h<260);root.classList.toggle('tiny27',h<125);
+  for(const [name,value] of [['w',w],['h',h],['x',v?v.offsetLeft:0],['y',v?v.offsetTop:0]])root.style.setProperty('--view-'+name,value+'px');
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(resize);}}
+ resize();window.addEventListener('resize',schedule,{passive:true});window.addEventListener('orientationchange',schedule,{passive:true});window.addEventListener('pageshow',schedule,{passive:true});
+ document.addEventListener('fullscreenchange',schedule);document.addEventListener('webkitfullscreenchange',schedule);
+ if(window.visualViewport){visualViewport.addEventListener('resize',schedule,{passive:true});visualViewport.addEventListener('scroll',schedule,{passive:true});}
+ if(mq.addEventListener)mq.addEventListener('change',schedule);
+ // Block gestures that would scroll or zoom the arcade, except editing initials.
+ document.addEventListener('gesturestart',e=>{if(root.classList.contains('mobile27')&&!e.target.closest('input'))e.preventDefault();},{passive:false});
+ document.addEventListener('touchmove',e=>{if(root.classList.contains('mobile27')&&!e.target.closest('input')&&e.cancelable)e.preventDefault();},{passive:false});
+})();
+</script>
+
 <div id="presentation">
  <div id="front"><div id="designCredit">DISEÑADO POR LOS NINJAS IBÉRICOS</div><img id="cover13" src="portada-v14.png" alt="Ninjas Ibéricos — Leonardo Dantés"><button id="start13" class="arcade13" type="button" aria-label="Jugar: comenzar introducción"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAA0CAYAAAANODN4AAABAElEQVR4nO3bwW3DMBAEwChwG6nFtbsWF+L8lcAEcUetBM+8TVISFvThCG5fA6/n/TX6zYzt57FV5u8eP7L6/bvXO/v77X13Lg6zBJAoASRq6v/6P6MaolqTpMfvVWu41TXa7Pyj9VZ/fzsgUQJIlAASdUs/QFp3zbZatQ/arbq+HZAoASRKAIn6+BqwW3cfrjr+6OdxFsylCCBRAkjU7Wp9sLNJn9WuNnv27SyYSxFAogSQqNP3Abv7WnvpOyqz849Ua7JZ1fe3AxIlgEQJIFF/6oGj76WOHN1nq66/130POF2zdt+JsQMSJYBECSAAAAAAAAAAAAAAAAAAAABv/QIE7JZ+9BYn7wAAAABJRU5ErkJggg==" alt="JUGAR"></button></div>
  <div id="arcade16" hidden>
@@ -116,11 +191,11 @@ body:not(.cinematic) #screenWrap{border-radius:0}
  <button id="continue13" type="button" aria-label="Continuar al juego" hidden>CONTINUAR</button>
  <button id="skipBonus" type="button" aria-label="Saltar bonus" hidden><img alt="SALTAR BONUS" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAQCAYAAADgUdqDAAABFUlEQVR4nO1WQRICIQxjHf/l/9/hQ/DEDMamTVFnemhOLJSkEOhyzedjNOrgLsZN+L4O+xkfxqq8FrcFpuflhZpeDmvcm88033DzBo2EkIyR77FeAizG4935LfPUeQhcJzMCubCPzVEOjmQIwiKWxA44Il7FDAW42Yz/W71wnxRDdrejBDMJewYoOmwTPcxhr8OCemsVDlVTviFRiVCNyJ4wr15HNd2bp8xlY9k1pMpr5h+iCCrxKhTek1PLtCwN9Zb8yrzjV9beN8en+6ztcQzg8XjX2CDfkc7CBW2rFKKm9ZrySmjKFMWQ6MUTxWW5s7yKrprb6WND3aMQJ6+sxh/RhhRDG1IMbUgxtCHF0IYUQxtSDC+5VkxhCdptxQAAAABJRU5ErkJggg=="></button>
  <button id="skipIntro" type="button" aria-label="Saltar intro" hidden><img alt="SALTAR INTRO" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAKCAYAAABL91sEAAAA3klEQVR4nO2WXQ6EMAiEpffwLHt2z7IH0ZclIcjPUDT70kmMptDp10oaaPvp/H7OTYj2g7oxK27lVvytNTJFHhyzWGg/KONH+bTvLSgTLFPO8YCicY7Jt86P/K1ca61MCKPOQ/gzvih/WEBehVUrz5vT8Z89fERoNUec3s/wboYhg29VYLYJxF+yzRTCDGMUsw4U5ZPxIQf5qV4z3VxkDrPNej/BEKnCd7uCkEXlD+qAdv3fqP4nvbVH1mi4m0W6AqRL4G8PoOLvdS6ZKvvjsayby+ZrvrALWlpaWvqPLv0bQ/rMgXZHAAAAAElFTkSuQmCC"></button><button id="retry13" class="arcade13" type="button" hidden>REPRODUCIR INTRO</button>
- <div id="status13" role="status">V26 · Cargando juego…</div>
+ <div id="status13" role="status">V27 · Cargando juego…</div>
 </div>
 <div id="wrap">
  <div id="cabinet">
-  <div id="screenWrap"><canvas id="game" width="960" height="540" aria-label="Videojuego Ninjas Ibéricos"></canvas><div id="bootV4"><div class="btitle">NINJAS<br>IBÉRICOS</div><div class="bsub">RESCATA A LEONARDO DANTÉS · V26</div><button id="bootPlay" type="button">TOCA PARA JUGAR</button><div id="bootStatus">CARGANDO 48K…<br>En iPhone: esta versión necesita abrirse desde un enlace web, no como archivo descargado.</div></div></div>
+  <div id="screenWrap"><canvas id="game" width="960" height="540" aria-label="Videojuego Ninjas Ibéricos"></canvas><div id="bootV4"><div class="btitle">NINJAS<br>IBÉRICOS</div><div class="bsub">RESCATA A LEONARDO DANTÉS · V27</div><button id="bootPlay" type="button">TOCA PARA JUGAR</button><div id="bootStatus">CARGANDO 48K…<br>En iPhone: esta versión necesita abrirse desde un enlace web, no como archivo descargado.</div></div></div>
  </div>
  <div id="touch" aria-label="Controles táctiles">
   <div class="cluster">
@@ -158,7 +233,7 @@ Promise.all([
  Promise.all(sources.run.map(img)),Promise.all(sources.atk.map(img)),
  Promise.all(sources.erun.map(img)),Promise.all(sources.eatk.map(img)),
  img('parque-v20.png').then(im=>im||img(sources.bg)),img(sources.title),img(sources.intro)
-]).then(v=>{[A.run,A.atk,A.erun,A.eatk,bg,title,intro]=v;if(!bg||!A.run.every(Boolean)||!A.atk.every(Boolean)||!A.erun.every(Boolean)||!A.eatk.every(Boolean))throw new Error("Recursos gráficos incompletos");ready=true;document.getElementById('status13').textContent='V26';bootStatus.innerHTML='LISTO · TOCA PARA JUGAR<br><span style="color:#8792a8">iPhone: usa la versión publicada como web/PWA.</span>';draw();}).catch(e=>{bootStatus.textContent='ERROR CARGANDO GRÁFICOS: '+(e&&e.message?e.message:e);});
+]).then(v=>{[A.run,A.atk,A.erun,A.eatk,bg,title,intro]=v;if(!bg||!A.run.every(Boolean)||!A.atk.every(Boolean)||!A.erun.every(Boolean)||!A.eatk.every(Boolean))throw new Error("Recursos gráficos incompletos");ready=true;document.getElementById('status13').textContent='V27';bootStatus.innerHTML='LISTO · TOCA PARA JUGAR<br><span style="color:#8792a8">iPhone: usa la versión publicada como web/PWA.</span>';draw();}).catch(e=>{bootStatus.textContent='ERROR CARGANDO GRÁFICOS: '+(e&&e.message?e.message:e);});
 
 let scene='title',last=performance.now(),t=0,cam=0,score=0,timeLeft=99, levelClear=false;
 const key={l:false,r:false,j:false,d:false};
@@ -325,7 +400,7 @@ function panel(x,y,w,h){
 function drawTitle(){
  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
  if(title){ctx.imageSmoothingEnabled=false;const z=Math.min(900/title.width,425/title.height);ctx.drawImage(title,(W-title.width*z)/2,8,title.width*z,title.height*z)}
- text('V26',910,28,17,'#fff');
+ text('V27',910,28,17,'#fff');
 
 }
 function pRect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
@@ -420,7 +495,7 @@ function drawBg(){
 function drawHud(){
  ctx.fillStyle='#050505';ctx.fillRect(0,0,W,72);ctx.strokeStyle='#ffe33f';ctx.lineWidth=3;ctx.strokeRect(2,2,W-4,68);
  pixelText(ctx,'NINJAS IBÉRICOS',18,9,2,'#ffe33f','left');pixelText(ctx,'LEONARDO DANTÉS',18,39,2,'#fff','left');
- pixelText(ctx,'SCORE '+String(score).padStart(7,'0'),480,9,2,'#fff');pixelText(ctx,'VIDAS '+lives,384,39,2,'#ff6868');for(let i=0;i<START_LIVES;i++){ctx.globalAlpha=i<lives?1:.18;sprite(A.run[0],463+i*33,33,30,30,false,i<lives?1:.18);}ctx.globalAlpha=1;pixelText(ctx,'V26',632,43,1,'#a5a5a5');
+ pixelText(ctx,'SCORE '+String(score).padStart(7,'0'),480,9,2,'#fff');pixelText(ctx,'VIDAS '+lives,384,39,2,'#ff6868');for(let i=0;i<START_LIVES;i++){ctx.globalAlpha=i<lives?1:.18;sprite(A.run[0],463+i*33,33,30,30,false,i<lives?1:.18);}ctx.globalAlpha=1;pixelText(ctx,'V27',632,43,1,'#a5a5a5');
  pixelText(ctx,'FASE '+(stage+1)+' / 5',795,5,2,'#ffe33f');pixelText(ctx,STAGES[stage].name,795,30,1,'#fff');pixelText(ctx,'TIME '+String(Math.ceil(timeLeft)).padStart(2,'0'),795,45,2,'#fff');
 }
 function sprite(im,x,y,w,h,flip=false,alpha=1){
@@ -657,7 +732,7 @@ function drawRankBoard(){
  px('RECORDS DE ESTA MAQUINA',480,488,2,'#a5a5a5');px('DISEÑADO POR LOS NINJAS IBÉRICOS',480,515,1,'#ffe33f');
 }
 function showArcadeScreen(kind){
- skipIntro.hidden=true;scene=kind;t=0;document.body.classList.add('cinematic');touchPad.style.display='none';controlNote.style.display='none';presentation.hidden=false;front.hidden=true;movie.hidden=true;endStill.hidden=true;continue13.hidden=true;retry13.hidden=true;arcade16.hidden=false;status13.textContent='V26';
+ skipIntro.hidden=true;scene=kind;t=0;document.body.classList.add('cinematic');touchPad.style.display='none';controlNote.style.display='none';presentation.hidden=false;front.hidden=true;movie.hidden=true;endStill.hidden=true;continue13.hidden=true;retry13.hidden=true;arcade16.hidden=false;status13.textContent='V27';
  rankPlay.hidden=kind!=='ranking';initialsEntry.hidden=kind!=='initials';rankNotice.textContent='';
  if(kind==='gameover'){beep(220,.15,'square',.045);setTimeout(()=>{if(scene==='gameover')beep(150,.25,'square',.045)},170);}
  if(kind==='initials'){rankInitials.value='';rankNotice.textContent='Escribe tres letras y pulsa GUARDAR.';}
@@ -676,11 +751,11 @@ saveRank.addEventListener('click',saveRecord);rankPlay.addEventListener('click',
 function advanceArcade(){if(scene==='gameover'&&t>=3.5)showArcadeScreen('initials');else if(scene==='ranking'&&performance.now()>=attractAt)showTitle13();else if(scene==='title'&&performance.now()>=attractAt&&ready)showArcadeScreen('ranking');}
 
 function playMovie13(){retry13.hidden=true;status13.textContent='';const playingScene=scene;movie.play().catch(()=>{if(scene!==playingScene)return;retry13.hidden=false;status13.textContent='Toca para reproducir el vídeo con sonido';});}
-function showTitle13(){skipIntro.hidden=true;scene='title';t=0;attractAt=performance.now()+14000;document.body.classList.add('cinematic');arcade16.hidden=true;presentation.hidden=false;front.hidden=false;movie.hidden=true;endStill.hidden=true;continue13.hidden=true;retry13.hidden=true;status13.textContent='V26';bootStarted=false;}
+function showTitle13(){skipIntro.hidden=true;scene='title';t=0;attractAt=performance.now()+14000;document.body.classList.add('cinematic');arcade16.hidden=true;presentation.hidden=false;front.hidden=false;movie.hidden=true;endStill.hidden=true;continue13.hidden=true;retry13.hidden=true;status13.textContent='V27';bootStarted=false;}
 function mobileFullscreen(){
- if(!matchMedia('(any-pointer:coarse)').matches)return;
+ if(!document.documentElement.classList.contains('mobile27'))return;
  const lock=()=>{try{const p=screen.orientation?.lock?.('landscape');if(p)p.catch(()=>{});}catch(e){}};
- try{if(document.fullscreenElement){lock();return;}const root=document.documentElement;const req=root.requestFullscreen||root.webkitRequestFullscreen;if(req){const p=req.call(root);if(p&&p.then)p.then(lock).catch(()=>{});else lock();}else lock();}catch(e){}
+ try{if(document.fullscreenElement||document.webkitFullscreenElement){lock();return;}const root=document.documentElement;const req=root.requestFullscreen||root.webkitRequestFullscreen;if(req){const p=req.call(root);if(p&&p.then)p.then(lock).catch(()=>{});else lock();}else lock();}catch(e){}
 }
 function bootStart(e){if(e)e.preventDefault();if(scene!=='title'&&scene!=='ranking')return;if(!ready){status13.textContent='Cargando gráficos… vuelve a tocar';return;}unlockAudio();mobileFullscreen();playTrack('none');bootStarted=true;bootV4.classList.add('hide');scene='movie';t=0;runActive=false;ending=false;movie.src=INTRO_VIDEO;skipIntro.hidden=false;arcade16.hidden=true;front.hidden=true;endStill.hidden=true;continue13.hidden=true;movie.hidden=false;movie.currentTime=0;playMovie13();}
 function startBonus(finalStage=false){if(scene!=='game')return;bonusFinal=finalStage;levelClear=true;key.l=key.r=key.j=key.d=false;playTrack('none');scene='bonus';t=0;document.body.classList.add('cinematic');touchPad.style.display='none';presentation.hidden=false;front.hidden=true;arcade16.hidden=true;endStill.hidden=true;continue13.hidden=true;skipIntro.hidden=true;skipBonus.hidden=false;movie.hidden=false;movie.src=BONUS_VIDEO;movie.currentTime=0;playMovie13();}
