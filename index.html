@@ -53,6 +53,7 @@ canvas{display:block;width:100%;height:100%;background:#000;image-rendering:pixe
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 ctx.imageSmoothingEnabled=false;
 const bootV4=document.getElementById('bootV4'),bootPlay=document.getElementById('bootPlay'),bootStatus=document.getElementById('bootStatus'),touchPad=document.getElementById('touch'),controlNote=document.getElementById('note');
+bootStatus.innerHTML='CARGANDO 48K… <b>V10</b><br>Base visual estilo V5 · abre <b>v10.html</b> en GitHub para evitar caché del móvil.';
 let bootStarted=false;
 
 const W=canvas.width,H=canvas.height;
@@ -187,7 +188,7 @@ function drawTitle(){
  text('NINJAS IBÉRICOS',W/2,35,38,'#ffe33f');
  ctx.fillStyle='#000';ctx.fillRect(200,414,560,94);ctx.strokeStyle='#ffe33f';ctx.lineWidth=4;ctx.strokeRect(200,414,560,94);
  text('1  JUGAR',W/2,444,25,'#fff');
- text('TOCA / ENTER',W/2,480,20,'#ffe33f');
+ text('TOCA / ENTER',W/2,480,20,'#ffe33f');text('V10',742,432,15,'#fff');
 }
 function pRect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
 function drawHandkerchief(x,y,flip=1,phase=0){
@@ -397,7 +398,7 @@ function update(dt){
  updateJorge(dt);
  timeLeft-=dt;if(timeLeft<=0){timeLeft=0;hurt();}
  player.inv=Math.max(0,player.inv-dt);player.shootCd=Math.max(0,player.shootCd-dt);
- const speed=300;
+ const speed=340;
  if(key.l){player.x-=speed*dt;player.facing=-1}
  if(key.r){player.x+=speed*dt;player.facing=1}
  player.x=Math.max(40,Math.min(WORLD-60,player.x));
@@ -421,7 +422,7 @@ function update(dt){
   if(e.dead){e.dead-=dt;continue}
   e.hit=Math.max(0,e.hit-dt);e.cd=Math.max(0,e.cd-dt);e.anim+=dt;
   const d=player.x-e.x;
-  if(Math.abs(d)>72){e.state='run';e.x+=Math.sign(d)*Math.min(128,88+score/1800)*dt}
+  if(Math.abs(d)>72){e.state='run';e.x+=Math.sign(d)*Math.min(150,100+score/1500)*dt}
   else{e.state='attack';if(e.cd<=0){e.cd=1.05;e.anim=0;if(player.inv<=0) hurt()}}
  }
  enemies=enemies.filter(e=>!e.dead||e.dead>0);
