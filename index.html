@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05050a">
-<title>Ninjas Ibéricos V15 — Leonardo Dantés</title>
+<title>Ninjas Ibéricos V16 — Leonardo Dantés</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#050505;color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:hidden}
@@ -48,20 +48,38 @@ canvas{display:block;width:100%;height:100%;background:#000;image-rendering:pixe
 
 #front{position:relative;gap:0} #cover13{max-height:calc(100% - 65px)}
 #start13{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);padding:10px 19px;background:#000e;border:2px solid #ffe33f;border-radius:0;box-shadow:4px 4px #000;min-height:44px;display:grid;place-items:center;touch-action:manipulation} #start13 img{display:block;width:clamp(150px,22vw,236px);height:auto;image-rendering:pixelated} #start13:active{transform:translate(-50%,-50%) scale(.98)}
+
+/* V16 score table: genuine 1-bit glyph masks, on a black arcade screen. */
+#arcade16{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:8px;overflow:auto}
+#rankBoard{width:min(96vw,840px,calc((100dvh - 92px)*1.7778));height:auto;max-height:calc(100dvh - 92px);aspect-ratio:16/9;object-fit:contain;display:block;image-rendering:pixelated;background:#000;flex-shrink:0}
+#rankPlay,#saveRank{display:flex;align-items:center;justify-content:center;background:#000;border:2px solid #ffe33f;min-height:44px;padding:6px 20px;cursor:pointer;touch-action:manipulation;flex-shrink:0}
+#rankPlay img,#saveRank img{width:auto;height:clamp(20px,4vw,36px);image-rendering:pixelated;display:block}
+#initialsEntry{display:flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0}
+#initialsEntry input{width:128px;min-height:44px;background:#090909;color:#ffe33f;border:2px solid #fff;font:bold 29px 'Courier New',monospace;text-align:center;letter-spacing:7px;text-transform:uppercase;outline-offset:3px;border-radius:0;padding:4px 0 4px 7px}
+#initialsEntry input:focus{border-color:#ffe33f}
+#rankNotice{color:#aaa;font:12px monospace;text-align:center;min-height:15px;flex-shrink:0}
+#start13 img{width:clamp(90px,15vw,160px)}
+@media (max-width:600px) and (orientation:portrait){#rankBoard{width:96vw;max-height:none}#arcade16{gap:16px}}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#02040d"><link rel="manifest" href="manifest.webmanifest"></head>
 <body class="cinematic">
 <div id="presentation">
- <div id="front"><img id="cover13" src="portada-v14.png" alt="Ninjas Ibéricos — Leonardo Dantés"><button id="start13" class="arcade13" type="button" aria-label="Continuar: comenzar introducción"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFMAAAAQCAYAAABqfkPCAAAA+klEQVR4nO1WQQ7DMAgb0/61/79jD+lOlagDhiRUkyZ8aQMpJoagyvF5Pxo1eP46gX9Ci1mIV2Gsw7CJ4xew4TqCED4WE7+L1lFu+nxDZ2YPg9AHkITfO7DA07MhF76zmNknArkG4VHMc8OMqJh01o8cXkdENobV5shwDbGtmalVX03G61DtZ2tmzwo6K/yJqMhaF3rN6eZCeEXa6aRZrtXvdKPQax7NPi84BrYKEl3jOwrHYjKR9Vz09g6xrZm5cihNanU1+jFJdhP0Hq9g+B7FzOaDfGi7rCt/jaIiZOffzjzd4ZnhNv39016IFrMQLWYhWsxCtJiF+AKbSEdY52m8VgAAAABJRU5ErkJggg==" alt="CONTINUAR"></button></div>
+ <div id="front"><img id="cover13" src="portada-v14.png" alt="Ninjas Ibéricos — Leonardo Dantés"><button id="start13" class="arcade13" type="button" aria-label="Jugar: comenzar introducción"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAA0CAYAAAANODN4AAABAElEQVR4nO3bwW3DMBAEwChwG6nFtbsWF+L8lcAEcUetBM+8TVISFvThCG5fA6/n/TX6zYzt57FV5u8eP7L6/bvXO/v77X13Lg6zBJAoASRq6v/6P6MaolqTpMfvVWu41TXa7Pyj9VZ/fzsgUQJIlAASdUs/QFp3zbZatQ/arbq+HZAoASRKAIn6+BqwW3cfrjr+6OdxFsylCCBRAkjU7Wp9sLNJn9WuNnv27SyYSxFAogSQqNP3Abv7WnvpOyqz849Ua7JZ1fe3AxIlgEQJIFF/6oGj76WOHN1nq66/130POF2zdt+JsQMSJYBECSAAAAAAAAAAAAAAAAAAAABv/QIE7JZ+9BYn7wAAAABJRU5ErkJggg==" alt="JUGAR"></button></div>
+ <div id="arcade16" hidden>
+ <canvas id="rankBoard" width="960" height="540" aria-label="Tabla de récords"></canvas>
+ <div id="initialsEntry" hidden><input id="rankInitials" maxlength="3" type="text" placeholder="AAA" aria-label="Tus tres iniciales" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"><button id="saveRank" type="button" aria-label="Guardar récord"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAAA0CAYAAACTgjTYAAABJUlEQVR4nO3cwW2DQBAF0BDRhmtJ7aklhTh3fBihGfjGvHeGXTPS1+4IvMtX4fn386yu2WN5/C6d8afv3+o+bzX+9HxXn3/rbvX/npwc2EcAIUgAIehlv1rtibs91N77u3v6s3uS6fnOfv70/dV4lavV3woIQQIIQQIIQWu3Z7ub7nvIaen5K9M94afV3woIQQIIQQIIQev0gFfvGbt7+qu/B0u7W/2tgBAkgBAkgBDU7gH1KMfa++3sdA/0bj6t/lZACBJACBJACFrTZ7RU0j1N9/9gR//+d/s2cmv628/K1epvBYQgAYQgAYSgcj989jmN3fmPPhcy3TNPn8mTPhczXb90/a2AECSAECSAAAAAAAAAAAAAAAAAAAAAAAAAAAAA3Mo/czzovuk9SBEAAAAASUVORK5CYII=" alt="GUARDAR"></button></div>
+ <button id="rankPlay" type="button" aria-label="Jugar"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAA0CAYAAAANODN4AAABAElEQVR4nO3bwW3DMBAEwChwG6nFtbsWF+L8lcAEcUetBM+8TVISFvThCG5fA6/n/TX6zYzt57FV5u8eP7L6/bvXO/v77X13Lg6zBJAoASRq6v/6P6MaolqTpMfvVWu41TXa7Pyj9VZ/fzsgUQJIlAASdUs/QFp3zbZatQ/arbq+HZAoASRKAIn6+BqwW3cfrjr+6OdxFsylCCBRAkjU7Wp9sLNJn9WuNnv27SyYSxFAogSQqNP3Abv7WnvpOyqz849Ua7JZ1fe3AxIlgEQJIFF/6oGj76WOHN1nq66/130POF2zdt+JsQMSJYBECSAAAAAAAAAAAAAAAAAAAABv/QIE7JZ+9BYn7wAAAABJRU5ErkJggg==" alt="JUGAR"></button>
+ <div id="rankNotice" role="status"></div>
+ </div>
  <video id="movie13" src="intro-v14.mp4" preload="auto" playsinline webkit-playsinline hidden></video>
  <img id="end13" src="intro-final-v14.png" alt="Fin de la introducción" hidden>
  <button id="continue13" type="button" aria-label="Continuar al juego" hidden>CONTINUAR</button>
  <button id="retry13" class="arcade13" type="button" hidden>REPRODUCIR INTRO</button>
- <div id="status13" role="status">V15 · Cargando juego…</div>
+ <div id="status13" role="status">V16 · Cargando juego…</div>
 </div>
 <div id="wrap">
  <div id="cabinet">
-  <div id="screenWrap"><canvas id="game" width="960" height="540" aria-label="Videojuego Ninjas Ibéricos"></canvas><div id="bootV4"><div class="btitle">NINJAS<br>IBÉRICOS</div><div class="bsub">RESCATA A LEONARDO DANTÉS · V15</div><button id="bootPlay" type="button">TOCA PARA JUGAR</button><div id="bootStatus">CARGANDO 48K…<br>En iPhone: esta versión necesita abrirse desde un enlace web, no como archivo descargado.</div></div></div>
+  <div id="screenWrap"><canvas id="game" width="960" height="540" aria-label="Videojuego Ninjas Ibéricos"></canvas><div id="bootV4"><div class="btitle">NINJAS<br>IBÉRICOS</div><div class="bsub">RESCATA A LEONARDO DANTÉS · V16</div><button id="bootPlay" type="button">TOCA PARA JUGAR</button><div id="bootStatus">CARGANDO 48K…<br>En iPhone: esta versión necesita abrirse desde un enlace web, no como archivo descargado.</div></div></div>
  </div>
  <div id="touch">
   <div class="cluster">
@@ -92,7 +110,7 @@ Promise.all([
  Promise.all(sources.run.map(img)),Promise.all(sources.atk.map(img)),
  Promise.all(sources.erun.map(img)),Promise.all(sources.eatk.map(img)),
  img(sources.bg),img(sources.title),img(sources.intro)
-]).then(v=>{[A.run,A.atk,A.erun,A.eatk,bg,title,intro]=v;ready=true;document.getElementById('status13').textContent='V15';bootStatus.innerHTML='LISTO · TOCA PARA JUGAR<br><span style="color:#8792a8">iPhone: usa la versión publicada como web/PWA.</span>';draw();}).catch(e=>{bootStatus.textContent='ERROR CARGANDO GRÁFICOS: '+(e&&e.message?e.message:e);});
+]).then(v=>{[A.run,A.atk,A.erun,A.eatk,bg,title,intro]=v;ready=true;document.getElementById('status13').textContent='V16';bootStatus.innerHTML='LISTO · TOCA PARA JUGAR<br><span style="color:#8792a8">iPhone: usa la versión publicada como web/PWA.</span>';draw();}).catch(e=>{bootStatus.textContent='ERROR CARGANDO GRÁFICOS: '+(e&&e.message?e.message:e);});
 
 let scene='title',last=performance.now(),t=0,cam=0,score=0,timeLeft=99, levelClear=false;
 const key={l:false,r:false,j:false};
@@ -155,10 +173,14 @@ function updateJorge(dt){
  if(jorge.x<-100||jorge.x>W+100){jorge.active=false;jorge.timer=10+Math.random()*15;}
 }
 
-function killJorge(){if(!jorge.active||jorge.dying>0)return;jorge.dying=.88;jorge.deathV=-105;jorge.kills++;playSfx(JORGE_DEATH_SRC,.95,1);}
-let shots=[],enemies=[];
+function killJorge(){if(!jorge.active||jorge.dying>0)return;jorge.dying=.88;jorge.deathV=-105;jorge.kills++;score+=JORGE_BONUS;popupPoints(JORGE_BONUS,jorge.x,jorge.y-46,false);playSfx(JORGE_DEATH_SRC,.95,1);}
+let shots=[],enemies=[],pointPops=[];
+const JORGE_BONUS=1000000;
+function popupPoints(n,x,y,world=true){pointPops.push({n,x,y,world,life:2.1});}
+function drawPointPops(){for(const p of pointPops){const x=Math.max(100,Math.min(W-100,p.x-(p.world?cam:0))),y=Math.max(87,p.y-(2.1-p.life)*32);const col=p.n>=JORGE_BONUS?'#ffff44':'#fff';pixelText(ctx,'+'+p.n,x+3,y+3,p.n>=JORGE_BONUS?3:2,'#000');pixelText(ctx,'+'+p.n,x,y,p.n>=JORGE_BONUS?3:2,col);}}
+
 function resetGame(){
- score=0;timeLeft=99;levelClear=false;cam=0;shots=[];
+ score=0;timeLeft=99;levelClear=false;cam=0;shots=[];pointPops=[];key.l=key.r=key.j=false;
  Object.assign(player,{x:150,y:GROUND,vy:0,facing:1,state:'idle',anim:0,hp:3,inv:0,atk:0,atkHit:false,shootCd:0});
  enemies=[
   {x:760,y:GROUND,hp:2,state:'run',anim:0,cd:0,hit:0},
@@ -198,7 +220,7 @@ function panel(x,y,w,h){
 function drawTitle(){
  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
  if(title){ctx.imageSmoothingEnabled=false;const z=Math.min(900/title.width,425/title.height);ctx.drawImage(title,(W-title.width*z)/2,8,title.width*z,title.height*z)}
- text('V15',910,28,17,'#fff');
+ text('V16',910,28,17,'#fff');
 
 }
 function pRect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
@@ -296,7 +318,7 @@ function drawHud(){
  text('LEONARDO DANTÉS',18,51,17,'#fff','left');
  text('SCORE '+String(score).padStart(6,'0'),480,25,20,'#fff');
  text('❤'.repeat(player.hp),480,51,22,'#ff5353');
- text('MISIÓN 1 · V15',785,23,19,'#ffe33f');
+ text('MISIÓN 1 · V16',785,23,19,'#ffe33f');
  text('TIME '+String(Math.ceil(timeLeft)).padStart(2,'0'),785,50,18,'#fff');
 }
 function sprite(im,x,y,w,h,flip=false,alpha=1){
@@ -319,9 +341,9 @@ function eFrame(e){
  return arr[idx]||arr[0];
 }
 function hitEnemy(e,dmg){
- if(e.hit>0)return;
+ if(e.hit>0||e.dead)return;
  e.hp-=dmg;e.hit=.22;score+=150;beep(135,.08,'sawtooth',.045);
- if(e.hp<=0){score+=650;e.dead=.45;playSfx(SFX_DEATH_SRC,.82,.92+Math.random()*.16);}
+ if(e.hp<=0){score+=650;popupPoints(800,e.x,e.y-124);e.dead=.45;playSfx(SFX_DEATH_SRC,.82,.92+Math.random()*.16);}
 }
 function swordAttack(){
  if(scene!=='game'||player.atk>0)return;
@@ -333,14 +355,15 @@ function shoot(){
  player.state='shoot';playSfx(SFX_SHURIKEN_SRC,.78,.96+Math.random()*.08);
 }
 function hurt(){
- if(player.inv>0||levelClear)return;
+ if(scene!=='game'||player.inv>0||levelClear)return;
  player.hp--;player.inv=1.1;beep(90,.18,'sawtooth',.06);player.x=Math.max(50,player.x-90);
- if(player.hp<=0){setTimeout(()=>{setScene('mission');},300);}
+ if(player.hp<=0){player.hp=0;finishRun(false);}
 }
 function update(dt){
  if(scene!=='game')return;
  updateJorge(dt);
- timeLeft-=dt;if(timeLeft<=0){timeLeft=0;hurt();}
+ timeLeft-=dt;if(timeLeft<=0){timeLeft=0;finishRun(false);return;}
+ for(const p of pointPops)p.life-=dt;pointPops=pointPops.filter(p=>p.life>0);
  player.inv=Math.max(0,player.inv-dt);player.shootCd=Math.max(0,player.shootCd-dt);
  const speed=390;
  if(key.l){player.x-=speed*dt;player.facing=-1}
@@ -368,12 +391,12 @@ function update(dt){
   if(e.dead){e.dead-=dt;if(e.dead<=0)e.dead=-1;continue}
   e.hit=Math.max(0,e.hit-dt);e.cd=Math.max(0,e.cd-dt);e.anim+=dt;
   const d=player.x-e.x;
-  if(Math.abs(d)>72){e.state='run';e.x+=Math.sign(d)*Math.min(180,135+score/1800)*dt}
+  if(Math.abs(d)>72){e.state='run';e.x+=Math.sign(d)*Math.min(180,135+Math.max(0,score-jorge.kills*JORGE_BONUS)/1800)*dt}
   else{e.state='attack';if(e.cd<=0){e.cd=1.05;e.anim=0;if(player.inv<=0&&Math.abs(player.y-e.y)<65) hurt()}}
  }
  enemies=enemies.filter(e=>!e.dead||e.dead>0);
  cam=Math.max(0,Math.min(WORLD-W,player.x-250));
- if(enemies.length===0 && player.x>WORLD-380){levelClear=true;scene='clear';beep(880,.12);setTimeout(()=>beep(1175,.18),130)}
+ if(scene==='game'&&enemies.length===0 && player.x>WORLD-380){levelClear=true;finishRun(true);}
 }
 function drawGame(){
  drawBg();drawHud();
@@ -399,7 +422,7 @@ function drawGame(){
   if(jorge.dying>0){ctx.rotate((.88-jorge.dying)*7);ctx.globalAlpha=Math.min(1,jorge.dying*5);drawJorge8(0,0,0,1.35);}
   else{if(jorge.vx<0)ctx.scale(-1,1);drawJorge8(0,0,jorge.phase,1.35);}ctx.restore();
  }
- const pf=pFrame(); sprite(pf,player.x-cam-62,player.y-122,124,124,player.facing<0,player.inv>0&&Math.floor(player.inv*14)%2?0.35:1);
+ const pf=pFrame(); sprite(pf,player.x-cam-62,player.y-122,124,124,player.facing<0,player.inv>0&&Math.floor(player.inv*14)%2?0.35:1);drawPointPops();
 }
 function drawClear(){
  drawBg();drawHud();ctx.fillStyle='#000b';ctx.fillRect(0,0,W,H);
@@ -416,16 +439,62 @@ function draw(){
  else if(scene==='game')drawGame();
  else if(scene==='clear')drawClear();
 }
-window.ninjaStatus=()=>({scene,t,videoTime:document.getElementById('movie13').currentTime,videoEnded:document.getElementById('movie13').ended,jorge:jorge.active,jorgeX:jorge.x,jorgeY:jorge.y,jorgeDying:jorge.dying,jorgeKills:jorge.kills,playerY:player.y,cam,seenIntro:jorge.seenIntro,audio:audio?.state,track:!!track,buffers:buffers.size,x:player.x});
+window.ninjaStatus=()=>({scene,t,score,recordCount:records.length,videoTime:document.getElementById('movie13').currentTime,videoEnded:document.getElementById('movie13').ended,jorge:jorge.active,jorgeX:jorge.x,jorgeY:jorge.y,jorgeDying:jorge.dying,jorgeKills:jorge.kills,playerY:player.y,cam,seenIntro:jorge.seenIntro,audio:audio?.state,track:!!track,buffers:buffers.size,x:player.x});
 function loop(now){
- const elapsed=Math.max(0,(now-last)/1000),dt=Math.min(.05,elapsed);last=now;t+=scene==='intro'?Math.min(.15,elapsed):dt;update(dt);draw();requestAnimationFrame(loop);
+ const elapsed=Math.max(0,(now-last)/1000),dt=Math.min(.05,elapsed);last=now;t+=scene==='intro'?Math.min(.15,elapsed):dt;update(dt);advanceArcade();if(!['ranking','initials','gameover','movie'].includes(scene))draw();requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
 
 const presentation=document.getElementById('presentation'),front=document.getElementById('front'),movie=document.getElementById('movie13'),endStill=document.getElementById('end13'),continue13=document.getElementById('continue13'),retry13=document.getElementById('retry13'),status13=document.getElementById('status13');
+
+const rankBoard=document.getElementById('rankBoard'),rc=rankBoard.getContext('2d'),arcade16=document.getElementById('arcade16'),initialsEntry=document.getElementById('initialsEntry'),rankInitials=document.getElementById('rankInitials'),rankPlay=document.getElementById('rankPlay'),saveRank=document.getElementById('saveRank'),rankNotice=document.getElementById('rankNotice');
+const GLYPHS={"A":["01111000","00111000","00101000","01101100","01111100","01000110","11101110","00000000","00000000","00000000","00000000","00000000","00000000"],"B":["11111100","01000100","01000100","01111100","01000110","01000110","11111100","00000000","00000000","00000000","00000000","00000000","00000000"],"C":["00111110","01100110","11000110","11000000","11000000","01100110","00111100","00000000","00000000","00000000","00000000","00000000","00000000"],"D":["11111000","01000100","01000110","01000110","01000110","01000100","11111000","00000000","00000000","00000000","00000000","00000000","00000000"],"E":["11111100","01000100","01011100","01111000","01011110","01000110","11111110","00000000","00000000","00000000","00000000","00000000","00000000"],"F":["11111110","01000110","01011110","01111000","01011000","01000000","11110000","00000000","00000000","00000000","00000000","00000000","00000000"],"G":["00111110","01100110","11000110","11000000","11001110","01000110","00111100","00000000","00000000","00000000","00000000","00000000","00000000"],"H":["01101110","01000100","01000100","01111100","01000100","01000100","11101110","00000000","00000000","00000000","00000000","00000000","00000000"],"I":["01111100","00010000","00010000","00010000","00010000","00010000","01111100","00000000","00000000","00000000","00000000","00000000","00000000"],"J":["00111110","00001100","00001100","00001100","11001100","11001100","01111000","00000000","00000000","00000000","00000000","00000000","00000000"],"K":["11101110","01001100","01111000","01111000","01101000","01001100","11100110","00000000","00000000","00000000","00000000","00000000","00000000"],"L":["11110000","00100000","00100000","00100000","00100010","00100010","11111110","00000000","00000000","00000000","00000000","00000000","00000000"],"M":["11000110","11100110","11101110","11111110","11011110","11010110","11101110","00000000","00000000","00000000","00000000","00000000","00000000"],"N":["11001110","01100100","01110100","01010100","01011100","01001100","11100100","00000000","00000000","00000000","00000000","00000000","00000000"],"O":["00111000","01100100","11000110","11000010","11000110","01100100","00111000","00000000","00000000","00000000","00000000","00000000","00000000"],"P":["11111100","01000100","01000100","01111100","01000000","01000000","11110000","00000000","00000000","00000000","00000000","00000000","00000000"],"Q":["00111000","01100100","11000110","11000010","11000110","01100100","00111000","00100010","01111110","00000000","00000000","00000000","00000000"],"R":["11111000","01000100","01001100","01111000","01001100","01000100","11100110","00000000","00000000","00000000","00000000","00000000","00000000"],"S":["00111100","01100100","01100000","00111000","00000100","01000100","01111100","00000000","00000000","00000000","00000000","00000000","00000000"],"T":["11111110","11010110","01010010","00010000","00010000","00010000","00111100","00000000","00000000","00000000","00000000","00000000","00000000"],"U":["11101110","01000100","01000100","01000100","01000100","01100100","00111000","00000000","00000000","00000000","00000000","00000000","00000000"],"V":["11101110","01000110","01100100","01101100","00111000","00111000","00010000","00000000","00000000","00000000","00000000","00000000","00000000"],"W":["11101110","11010110","01011110","01111110","01101100","01101100","01101100","00000000","00000000","00000000","00000000","00000000","00000000"],"X":["11101110","01101100","00111000","00011000","00111000","01101100","11101110","00000000","00000000","00000000","00000000","00000000","00000000"],"Y":["11101110","01101100","00111000","00011000","00010000","00010000","00111100","00000000","00000000","00000000","00000000","00000000","00000000"],"Z":["01111100","01001100","01011000","00010000","00110100","01100100","01111100","00000000","00000000","00000000","00000000","00000000","00000000"],"0":["00111000","01101100","01000100","01000100","01000100","01101100","00111000","00000000","00000000","00000000","00000000","00000000","00000000"],"1":["00110000","01110000","00010000","00010000","00010000","00010000","01111100","00000000","00000000","00000000","00000000","00000000","00000000"],"2":["00111000","01001100","00000100","00001100","00010000","00100000","01111100","00000000","00000000","00000000","00000000","00000000","00000000"],"3":["01111000","00000100","00000100","00011000","00000100","00000100","01111100","00000000","00000000","00000000","00000000","00000000","00000000"],"4":["00011000","00011000","00101000","01101000","01111100","00001000","00011100","00000000","00000000","00000000","00000000","00000000","00000000"],"5":["01111100","01100000","01111000","01100100","00000100","00000100","01111000","00000000","00000000","00000000","00000000","00000000","00000000"],"6":["00011100","00110000","01111100","01100100","01100100","00100100","00111100","00000000","00000000","00000000","00000000","00000000","00000000"],"7":["01111100","00000100","00001100","00001000","00011000","00011000","00010000","00000000","00000000","00000000","00000000","00000000","00000000"],"8":["00111000","01100100","01100100","00111000","01100100","01100100","00111000","00000000","00000000","00000000","00000000","00000000","00000000"],"9":["00111100","01100100","01100110","00111100","00000100","00001100","01111000","00000000","00000000","00000000","00000000","00000000","00000000"]," ":["00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000"],"+":["00010000","00010000","01111110","00010000","00010000","00010000","00000000","00000000","00000000","00000000","00000000","00000000","00000000"],"-":["01111110","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000"],".":["00010000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000","00000000"],":":["00010000","00000000","00000000","00000000","00000000","00010000","00000000","00000000","00000000","00000000","00000000","00000000","00000000"],"/":["00000000","00000100","00001100","00001000","00011000","00010000","00110000","00100000","01100000","01000000","00000000","00000000","00000000"],"\u00a1":["00010000","00000000","00010000","00010000","00010000","00011000","00011000","00010000","00000000","00000000","00000000","00000000","00000000"],"!":["00010000","00011000","00011000","00010000","00010000","00010000","00000000","00010000","00000000","00000000","00000000","00000000","00000000"],"\u00d1":["00000000","01111100","00001000","11001110","01100100","01110100","01010100","01011100","01001100","11100100","00000000","00000000","00000000"],"\u00c1":["00011000","00010000","00000000","01111000","00111000","00101000","01101100","01111100","01000110","11101110","00000000","00000000","00000000"],"\u00c9":["00001000","00010000","00000000","11111100","01000100","01011100","01111000","01011110","01000110","11111110","00000000","00000000","00000000"],"\u00cd":["00001000","00011000","00000000","01111100","00010000","00010000","00010000","00010000","00010000","01111100","00000000","00000000","00000000"],"\u00d3":["00001000","00010000","00000000","00111000","01100100","11000110","11000010","11000110","01100100","00111000","00000000","00000000","00000000"],"\u00da":["00001000","00010000","00000000","11101110","01000100","01000100","01000100","01000100","01100100","00111000","00000000","00000000","00000000"],"\u00dc":["00000000","00101000","11101110","01000100","01000100","01000100","01000100","01100100","00111000","00000000","00000000","00000000","00000000"],"?":["01111000","01100100","00000100","00011100","00010000","00000000","00010000","00000000","00000000","00000000","00000000","00000000","00000000"]};
+function pixelText(c,str,x,y,scale=3,color='#fff',align='center'){
+ str=String(str).toUpperCase();const w=str.length*8*scale;if(align==='center')x-=w/2;else if(align==='right')x-=w;x=Math.round(x);y=Math.round(y);c.fillStyle=color;
+ for(let i=0;i<str.length;i++){const g=GLYPHS[str[i]]||GLYPHS['?'];for(let yy=0;yy<g.length;yy++)for(let xx=0;xx<8;xx++)if(g[yy][xx]==='1')c.fillRect(x+(i*8+xx)*scale,y+yy*scale,scale,scale);}
+}
+const RANK_KEY='ninjas-ibericos-high-scores-v1';
+let records=[],persistent=true,runWon=false,runScore=0,lastRecord=null,attractAt=performance.now()+14000;
+try{const old=JSON.parse(localStorage.getItem(RANK_KEY)||'[]');if(Array.isArray(old))records=old.filter(r=>r&&/^[A-Z]{3}$/.test(r.name)&&Number.isSafeInteger(r.score)&&r.score>=0).sort((a,b)=>b.score-a.score).slice(0,100);}catch(e){persistent=false;}
+function drawRankBoard(){
+ rc.fillStyle='#000';rc.fillRect(0,0,960,540);
+ const px=(s,x,y,z=3,col='#fff',align='center')=>pixelText(rc,s,x,y,z,col,align);
+ if(scene==='gameover'){
+  px('GAME OVER',480,125,7,'#ff4242');if(runWon)px('MISION COMPLETADA',480,222,3,'#66ff99');
+  px('PUNTUACION FINAL',480,300,3,'#fff');px(String(runScore).padStart(7,'0'),480,355,5,'#ffe33f');return;
+ }
+ if(scene==='initials'){
+  px('HIGH SCORE',480,46,5,'#ffe33f');px('PUNTUACION FINAL',480,156,3,'#fff');px(String(runScore).padStart(7,'0'),480,215,5,'#ffe33f');
+  px('INTRODUCE TUS INICIALES',480,325,3,'#fff');px((rankInitials.value+'---').slice(0,3).split('').join(' '),480,405,5,'#6dfffa');return;
+ }
+ px('NINJAS IBERICOS',480,24,3,'#ffe33f');px('HIGH SCORES',480,76,5,'#ffdf40');
+ px('POS',135,155,2,'#5deaff');px('NOMBRE',355,155,2,'#5deaff');px('PUNTOS',815,155,2,'#5deaff','right');
+ rc.fillStyle='#695b21';rc.fillRect(92,185,776,2);
+ for(let i=0;i<8;i++){const y=205+i*35,r=records[i],col=r&&r===lastRecord?'#78ff9c':i===0?'#ffe33f':'#fff';px(String(i+1).padStart(2,'0'),135,y,2,col);px(r?r.name:'---',355,y,3,col);px(r?String(r.score).padStart(7,'0'):'-------',815,y,3,col,'right');}
+ px('RECORDS DE ESTA MAQUINA',480,496,2,'#a5a5a5');
+}
+function showArcadeScreen(kind){
+ scene=kind;t=0;document.body.classList.add('cinematic');touchPad.style.display='none';controlNote.style.display='none';presentation.hidden=false;front.hidden=true;movie.hidden=true;endStill.hidden=true;continue13.hidden=true;retry13.hidden=true;arcade16.hidden=false;status13.textContent='V16';
+ rankPlay.hidden=kind!=='ranking';initialsEntry.hidden=kind!=='initials';rankNotice.textContent='';
+ if(kind==='gameover'){beep(220,.15,'square',.045);setTimeout(()=>{if(scene==='gameover')beep(150,.25,'square',.045)},170);}
+ if(kind==='initials'){rankInitials.value='';rankNotice.textContent='Escribe tres letras y pulsa GUARDAR.';}
+ if(kind==='ranking'){attractAt=performance.now()+12000;rankNotice.textContent=persistent?'':'No se puede guardar en este navegador; récords de esta sesión.';}
+ drawRankBoard();
+}
+function finishRun(won){if(scene!=='game')return;runWon=won;runScore=score;key.l=key.r=key.j=false;playTrack('none');showArcadeScreen('gameover');}
+function saveRecord(){if(scene!=='initials')return;const name=rankInitials.value.toUpperCase().replace(/[^A-Z]/g,'');if(name.length!==3){rankNotice.textContent='Escribe exactamente tres letras.';rankInitials.focus();return;}
+ lastRecord={name,score:runScore};records.push(lastRecord);records.sort((a,b)=>b.score-a.score);records=records.slice(0,100);
+ try{localStorage.setItem(RANK_KEY,JSON.stringify(records));}catch(e){persistent=false;}
+ rankInitials.blur();showArcadeScreen('ranking');
+ if(records.indexOf(lastRecord)>=8||!records.includes(lastRecord))rankNotice.textContent='TU RESULTADO: '+name+' / '+runScore+(persistent?'':' · solo sesión');
+}
+rankInitials.addEventListener('input',()=>{rankInitials.value=rankInitials.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3);drawRankBoard();});
+saveRank.addEventListener('click',saveRecord);rankPlay.addEventListener('click',bootStart);
+function advanceArcade(){if(scene==='gameover'&&t>=3.5)showArcadeScreen('initials');else if(scene==='ranking'&&performance.now()>=attractAt)showTitle13();else if(scene==='title'&&performance.now()>=attractAt&&ready)showArcadeScreen('ranking');}
+
 function playMovie13(){retry13.hidden=true;status13.textContent='';movie.play().catch(()=>{retry13.hidden=false;status13.textContent='Toca para reproducir la intro con sonido';});}
-function showTitle13(){presentation.hidden=false;front.hidden=false;movie.hidden=true;endStill.hidden=true;continue13.hidden=true;retry13.hidden=true;status13.textContent='V15';bootStarted=false;}
-function bootStart(e){if(e)e.preventDefault();if(bootStarted)return;if(!ready){status13.textContent='Cargando gráficos… vuelve a tocar';return;}unlockAudio();playTrack('none');bootStarted=true;bootV4.classList.add('hide');scene='movie';t=0;front.hidden=true;endStill.hidden=true;continue13.hidden=true;movie.hidden=false;movie.currentTime=0;playMovie13();}
+function showTitle13(){scene='title';t=0;attractAt=performance.now()+14000;document.body.classList.add('cinematic');arcade16.hidden=true;presentation.hidden=false;front.hidden=false;movie.hidden=true;endStill.hidden=true;continue13.hidden=true;retry13.hidden=true;status13.textContent='V16';bootStarted=false;}
+function bootStart(e){if(e)e.preventDefault();if(scene!=='title'&&scene!=='ranking')return;if(!ready){status13.textContent='Cargando gráficos… vuelve a tocar';return;}unlockAudio();playTrack('none');bootStarted=true;bootV4.classList.add('hide');scene='movie';t=0;arcade16.hidden=true;front.hidden=true;endStill.hidden=true;continue13.hidden=true;movie.hidden=false;movie.currentTime=0;playMovie13();}
 function finishMovie13(){if(scene!=='movie'||!movie.ended)return;movie.hidden=true;endStill.hidden=false;continue13.hidden=false;status13.textContent='';}
 function enterGame13(e){if(e)e.preventDefault();if(scene!=='movie'||!movie.ended)return;unlockAudio();presentation.hidden=true;movie.pause();setScene('game');draw();}
 front.addEventListener('click',bootStart);retry13.addEventListener('click',playMovie13);movie.addEventListener('ended',finishMovie13);movie.addEventListener('error',()=>{if(scene==='movie'){status13.textContent='No se ha podido reproducir el vídeo. Recarga la página.';retry13.hidden=false;}});continue13.addEventListener('click',enterGame13);
@@ -445,12 +514,16 @@ document.getElementById('jump').addEventListener('pointerdown',e=>{e.preventDefa
 document.getElementById('shoot').addEventListener('pointerdown',e=>{e.preventDefault();shoot()});
 document.getElementById('sword').addEventListener('pointerdown',e=>{e.preventDefault();swordAttack()});
 document.addEventListener('keydown',e=>{
+ if(scene==='initials'){if(e.key==='Enter'){e.preventDefault();if(!e.repeat)saveRecord();}else if(e.target!==rankInitials&&/^[a-zA-Z]$/.test(e.key)){rankInitials.value=(rankInitials.value+e.key.toUpperCase()).slice(0,3);drawRankBoard();}else if(e.target!==rankInitials&&e.key==='Backspace'){e.preventDefault();rankInitials.value=rankInitials.value.slice(0,-1);drawRankBoard();}return;}
+ if(scene==='gameover')return;
+ if(scene==='title'||scene==='ranking'){if(e.key==='Enter'&&!e.repeat){e.preventDefault();bootStart(e);}return;}
  if(['ArrowLeft','ArrowRight','ArrowUp',' ','x','X','c','C','Enter'].includes(e.key))e.preventDefault();
  if(e.key==='ArrowLeft')key.l=true;if(e.key==='ArrowRight')key.r=true;if(e.key==='ArrowUp'||e.key===' ')key.j=true;
  if(e.key==='x'||e.key==='X')shoot();if(e.key==='c'||e.key==='C')swordAttack();
  if(e.repeat&&e.key==='Enter')return; if(e.key==='Enter'&&scene==='movie'){enterGame13(e);return;} if(e.key==='Enter'&&!bootStarted){bootStart(e);} else if(e.key==='Enter'&&scene!=='game'){if(scene!=='intro'||introCanContinue())nextScene();}
 });
 document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft')key.l=false;if(e.key==='ArrowRight')key.r=false;});
+window.addEventListener('blur',()=>{key.l=key.r=key.j=false;});
 })();
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>r.scope===new URL('./',location.href).href).map(r=>r.unregister()))).catch(()=>{});}
