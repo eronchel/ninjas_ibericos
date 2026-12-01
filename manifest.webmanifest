@@ -1,1 +1,9 @@
-{"name": "Ninjas Ibéricos V27", "short_name": "Ninjas Ibéricos", "start_url": "./", "display": "fullscreen", "background_color": "#000000", "theme_color": "#000000", "orientation": "landscape"}
+{
+  "name": "Ninjas Ibéricos V12",
+  "short_name": "Ninjas Ibéricos",
+  "start_url": "./v12.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#02040d",
+  "orientation": "landscape"
+}
