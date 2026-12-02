@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05050a">
-<title>Ninjas Ibéricos V58 — Leonardo Dantés</title>
+<title>Ninjas Ibéricos V59 — Leonardo Dantés</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#050505;color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:hidden}
@@ -327,14 +327,17 @@ function updateLopera(e,dt,d){
  if(e.aim>0){
   e.aim-=dt;
   if(e.aim<=0){
-   e.swing=.45;
-   enemyShots.push({x:e.x+e.facing*45,y:GROUND-70,vx:e.facing*300,life:4,r:10,kind:'bill'});
-   e.cd=1.45;
+   e.swing=.48;
+   const highShot=(e.shotMode||0)===0;
+   const shotY=highShot?GROUND-106:GROUND-28;
+   enemyShots.push({x:e.x+e.facing*46,y:shotY,vx:e.facing*315,life:4.2,r:10,kind:'bill',high:highShot});
+   e.shotMode=highShot?1:0;
+   e.cd=1.58;
   }
   return;
  }
  e.swing=Math.max(0,(e.swing||0)-dt);
- if(Math.abs(d)>100)e.x+=e.facing*95*dt;
+ if(Math.abs(d)>100)e.x+=e.facing*92*dt;
  if(!garlochiTalk&&e.bubbleCd<=0&&Math.abs(d)<520){
   const pool=loperaBattleLines;
   e.bubbleText=pool[e.bubbleIndex||0];
@@ -342,16 +345,19 @@ function updateLopera(e,dt,d){
   e.bubbleT=e.bubbleText==='HE QUEDAO CON UNOS SEÑORES'?2.2:1.7;
   e.bubbleCd=3.8+Math.random()*2.4;
  }
- if(e.cd<=0&&Math.abs(d)<600&&e.x<WORLD-30){e.facing=Math.sign(d)||-1;e.aim=.65;}
+ if(e.cd<=0&&Math.abs(d)<600&&e.x<WORLD-30){e.facing=Math.sign(d)||-1;e.aim=.72;}
 }
 function drawLopera(e,x){
  const im=loperaFrames[e.aim>0||e.swing>0?1:0];
  if(im.complete&&im.naturalWidth){
-  const h=226,w=h*im.naturalWidth/im.naturalHeight;
-  ctx.save();ctx.globalAlpha=e.dead?Math.max(0,e.dead/.75):1;
-  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(Math.round(x-w/2+14),Math.round(e.y-16),Math.round(w*.72),14);
+  const h=238,w=h*im.naturalWidth/im.naturalHeight,alpha=e.dead?Math.max(0,e.dead/.75):1;
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle='rgba(0,0,0,.38)';ctx.fillRect(Math.round(x-w/2+12),Math.round(e.y-16),Math.round(w*.74),14);
+  ctx.imageSmoothingEnabled=false;
+  if(e.facing<0){ctx.translate(Math.round(x+w/2),Math.round(e.y-h));ctx.scale(-1,1);ctx.drawImage(im,0,0,Math.round(w),Math.round(h));}
+  else{ctx.drawImage(im,Math.round(x-w/2),Math.round(e.y-h),Math.round(w),Math.round(h));}
   ctx.restore();
-  sprite(im,x-w/2,e.y-h,w,h,e.facing<0,e.dead?Math.max(0,e.dead/.75):1);
   if((e.bubbleT||0)>0&&e.bubbleText)bubble(e.bubbleText,x+6,e.y-h+24);
  }
  if(e.dead)return;
@@ -455,7 +461,7 @@ function resetGame(newRun=false){
   enemyQueue.push({x:2850,y:GROUND,hp:12,max:12,kind:'pepe',name:'PEPE EL MUERTO',award:5000,state:'run',anim:0,cd:0,hit:0,aim:0,swing:0});
   enemyQueue.push({x:3950,y:GROUND,hp:14,max:14,kind:'uma',name:'LA ASESINA AMARILLA',award:20000,state:'run',anim:0,cd:0,hit:0,aim:0,swing:0});
  }
- if(stage===3)enemyQueue.push({x:WORLD-400,y:GROUND,hp:18,max:18,kind:'lopera',name:'LOPERA',award:15000,state:'run',anim:0,cd:0,hit:0,aim:0,swing:0,sayT:0,bubbleT:0,bubbleCd:99,bubbleIndex:0,bubbleText:''});
+ if(stage===3)enemyQueue.push({x:WORLD-400,y:GROUND,hp:28,max:28,kind:'lopera',name:'LOPERA',award:15000,state:'run',anim:0,cd:0,hit:0,aim:0,swing:0,sayT:0,bubbleT:0,bubbleCd:99,bubbleIndex:0,bubbleText:'',shotMode:0});
  if(stage===4)boss={x:WORLD-260,y:GROUND,hp:16,max:16,hit:0,cd:3.0,anim:0,dead:0,high:false,aim:0,entered:false};
  jorge.active=false;jorge.dying=0;jorge.timer=3+Math.random()*3;
 }
@@ -571,7 +577,7 @@ function drawBg(){
 function drawHud(){
  ctx.fillStyle='#050505';ctx.fillRect(0,0,W,72);ctx.strokeStyle='#ffe33f';ctx.lineWidth=3;ctx.strokeRect(2,2,W-4,68);
  pixelText(ctx,'NINJAS IBÉRICOS',18,9,2,'#ffe33f','left');pixelText(ctx,'LEONARDO DANTÉS',18,39,2,'#fff','left');
- pixelText(ctx,'SCORE '+String(score).padStart(7,'0'),480,9,2,'#fff');pixelText(ctx,'VIDAS '+lives,384,39,2,'#ff6868');for(let i=0;i<START_LIVES;i++){ctx.globalAlpha=i<lives?1:.18;sprite(A.run[0],463+i*33,33,30,30,false,i<lives?1:.18);}ctx.globalAlpha=1;pixelText(ctx,'V58',632,43,1,'#a5a5a5');
+ pixelText(ctx,'SCORE '+String(score).padStart(7,'0'),480,9,2,'#fff');pixelText(ctx,'VIDAS '+lives,384,39,2,'#ff6868');for(let i=0;i<START_LIVES;i++){ctx.globalAlpha=i<lives?1:.18;sprite(A.run[0],463+i*33,33,30,30,false,i<lives?1:.18);}ctx.globalAlpha=1;pixelText(ctx,'V59',632,43,1,'#a5a5a5');
  pixelText(ctx,'FASE '+(stage+1)+' / 5',795,5,2,'#ffe33f');pixelText(ctx,STAGES[stage].name,795,30,1,'#fff');pixelText(ctx,'TIME '+String(Math.ceil(timeLeft)).padStart(2,'0'),795,45,2,'#fff');
 }
 function sprite(im,x,y,w,h,flip=false,alpha=1){
